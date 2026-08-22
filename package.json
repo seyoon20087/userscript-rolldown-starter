@@ -1,0 +1,63 @@
+{
+  "name": "userscript-rolldown-starter",
+  "version": "0.0.0",
+  "private": true,
+  "description": "",
+  "author": "",
+  "scripts": {
+    "prepare": "husky",
+    "dev": "rolldown -wc",
+    "clean": "del-cli dist",
+    "lint": "rslint",
+    "lint:fix": "rslint --fix",
+    "ci": "run-s lint format:check",
+    "build:js": "rolldown -c",
+    "build": "cross-env NODE_ENV=production run-s ci clean build:js",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.24.1",
+    "@violentmonkey/dom": "^2.1.6",
+    "@violentmonkey/ui": "^0.7.8",
+    "solid-js": "^1.8.16"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/preset-typescript": "^7.26.0",
+    "@rolldown/plugin-babel": "^0.2.3",
+    "@rollup/plugin-swc": "^0.4.1",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rslint/core": "^0.8.1",
+    "@swc/core": "^1.16.1",
+    "@types/node": "^26.2.0",
+    "@unocss/postcss": "^0.65.2",
+    "@violentmonkey/types": "^0.2.0",
+    "autoprefixer": "^10.4.20",
+    "babel-preset-solid": "^1.9.3",
+    "cross-env": "^7.0.3",
+    "del-cli": "^6.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.2.11",
+    "npm-run-all": "^4.1.5",
+    "oxfmt": "^0.64.0",
+    "postcss": "^8.4.49",
+    "postcss-calc": "^10.0.2",
+    "postcss-nested": "^7.0.2",
+    "read-package-up": "^11.0.0",
+    "rolldown": "^1.2.4",
+    "rollup-plugin-postcss": "^4.0.2",
+    "rollup-plugin-userscript": "^0.3.5",
+    "typescript": "^7.0.2",
+    "unocss": "^0.65.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "rslint --fix",
+      "oxfmt"
+    ],
+    "*.css": [
+      "oxfmt"
+    ]
+  }
+}
